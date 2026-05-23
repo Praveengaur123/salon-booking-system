@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <h1>Salon Admin Dashboard</h1>
+
+  <div class="stats-container">
+    <div class="card">
+      <h2>Total Users</h2>
+      <p id="users">0</p>
+    </div>
+
+    <div class="card">
+      <h2>Total Appointments</h2>
+      <p id="appointments">0</p>
+    </div>
+
+    <div class="card">
+      <h2>Total Services</h2>
+      <p id="services">0</p>
+    </div>
+
+    <div class="card">
+      <h2>Total Staff</h2>
+      <p id="staff">0</p>
+    </div>
+  </div>
+
+  <h2>Users</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="userTable"></tbody>
+  </table>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
