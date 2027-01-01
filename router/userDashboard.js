@@ -1,17 +1,17 @@
-const express=require('express')
+const router = require("express").Router();
+const c = require("../controller/userDashboard");
+const auth = require("../middleware/authrization");
 
-const router=express.Router()
+router.get("/userDashboard", auth.authenticate, c.getUser);
 
-const userDashboard=require('../controller/userDashboard')
-const auth=require('../middleware/authrization')
+router.get("/userDashboard/:userEmail", auth.authenticate, c.getUser); // compatibility; identity always comes from JWT
 
+router.get("/profile_management/:id", auth.authenticate, c.profileManagement); // id ignored by controller
 
-// get the user dashboard data
-router.get(`/userDashboard/:userEmail`,auth.authenticate,userDashboard.getUser)
+router.put("/profile_management", auth.authenticate, c.updateProfile);
 
-router.get('/notAuthorised',userDashboard.notAuthorised)
+router.get("/myAppointments", auth.authenticate, c.getMyAppointments);
 
-// profile management
-router.get('/profile_management/:id',auth.authenticate,userDashboard.profileManagement)
+router.get("/notAuthorised", c.notAuthorised);
 
-module.exports=router;
+module.exports = router;

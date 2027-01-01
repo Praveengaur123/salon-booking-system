@@ -1,26 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Customer dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- Appointment Booking Modal -->
+<div id="bookingModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Book Appointment</h2>
+      <button type="button" id="closeBookingModal">&times;</button>
+    </div>
 
-    <h3>User dashboard</h3>
-    <h4 id="userNameHeading"></h4>
-    <button id="profile" ><a href="/profile_management"></a>Profile</button>
-    <button  id="logOutBtn">Log Out</button>
-    
-</body>
+    <form id="bookingForm">
+      <input type="hidden" id="bookingServiceId">
+      <input type="hidden" id="bookingStaffId">
 
-<!-- axios -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.1/axios.min.js"></script>
+      <div class="form-group">
+        <label for="appointmentDate">Appointment Date</label>
+        <input
+          type="date"
+          id="appointmentDate"
+          required
+        >
+      </div>
 
+      <div class="form-group">
+        <label for="appointmentTime">Appointment Time</label>
+        <input
+          type="time"
+          id="appointmentTime"
+          required
+        >
+      </div>
 
+      <p id="bookingError" class="error-message"></p>
 
-<script src="userDashboard.js"></script>
-
-<script src="logOut.js"></script>
-
+      <div class="modal-actions">
+        <button type="button" id="cancelBooking">Cancel</button>
+        <button type="submit" id="confirmBooking">
+          Continue to Payment
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+    <main>
+      <h1>Customer dashboard</h1>
+      <h3 id="userNameHeading"></h3>
+      <button id="profile">Profile</button
+      ><button id="logOutBtn">Log out</button>
+      <h2>Services</h2>
+      <table id="servicesList">
+        <tr>
+          <th>Service</th>
+          <th>Description</th>
+          <th>Duration</th>
+          <th>Price</th>
+          <th>Staff</th>
+          <th>Action</th>
+        </tr>
+      </table>
+      <h2>My appointments</h2>
+      <ul id="myAppointments"></ul>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.1/axios.min.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/userDashboard.js"></script>
+    <script src="/logOut.js"></script>
+  </body>
 </html>

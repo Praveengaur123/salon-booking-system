@@ -1,10 +1,8 @@
-const express = require('express');
-const router = express.Router();
-const appointmentController = require('../controller/appointment');
-const auth = require('../middleware/auth');
-
-router.post('/', auth, appointmentController.bookAppointment);
-router.get('/', auth, appointmentController.getAppointments);
-router.delete('/:id', auth, appointmentController.cancelAppointment);
-
+const router = require("express").Router();
+const c = require("../controller/appointment");
+const auth = require("../middleware/authrization");
+router.use(auth.authenticate);
+router.post("/bookAppointment", c.bookAppointment);
+router.get("/appointments", c.getAppointments);
+router.delete("/appointments/:id", c.cancelAppointment);
 module.exports = router;

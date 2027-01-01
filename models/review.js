@@ -1,16 +1,26 @@
-const { Sequelize,DataTypes } = require('sequelize');
-const database = require('../util/database');
+const { DataTypes } = require('sequelize');
+const db = require('../util/database');
 
-const Review = database.define('Review', {
+module.exports = db.define('Review', {
+  id: {
+    type: DataTypes.INTEGER,
+    autoIncrement: true,
+    primaryKey: true
+  },
   rating: {
-    type: DataTypes.INTEGER
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    validate: {
+      min: 1,
+      max: 5
+    }
   },
   comment: {
-    type: DataTypes.TEXT
+    type: DataTypes.TEXT,
+    allowNull: true
   },
   response: {
-    type: DataTypes.TEXT
+    type: DataTypes.TEXT,
+    allowNull: true
   }
 });
-
-module.exports = Review;

@@ -1,26 +1,20 @@
-
-const signUpForm=document.getElementById('signUpForm');
-
-signUpForm.addEventListener('submit',(event)=>{
-    event.preventDefault()
-    const userName=document.getElementById('userName').value
-    const userEmail=document.getElementById('userEmail').value
-    const userPhone=document.getElementById('userPhone').value
-    const userPassword=document.getElementById('userPassword').value
-
-    const newUserData={
-        userName, userEmail, userPhone, userPassword
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("signUpForm");
+  if (!form) return;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      userName: document.getElementById("userName").value,
+      userEmail: document.getElementById("userEmail").value,
+      userPhone: document.getElementById("userPhone").value,
+      userPassword: document.getElementById("userPassword").value,
+    };
+    try {
+      const r = await axios.post("/newUser", data);
+      alert(r.data.message);
+      if (r.data.success) location.href = "/login";
+    } catch (err) {
+      alert(err.response?.data?.message || "Registration failed.");
     }
-    // console.log("new user data",newUserData)
-    
-    axios.post(`http://localhost:5050/newUser`,newUserData)
-    .then(response=>{
-        alert(response.data.message,10)
-    })
-    .catch(err=>{
-        console.log(err)
-        alert("Something went wrong",err.message)
-    })
-       signUpForm.reset()
-})
-
+  });
+});

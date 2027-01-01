@@ -1,23 +1,23 @@
-const BASE_URL = 'http://localhost:5000';
-
 async function loadServices() {
-  const response = await fetch(`${BASE_URL}/services`);
-
-  const services = await response.json();
-
-  const servicesDiv = document.getElementById('services');
-
-  servicesDiv.innerHTML = '';
-
-  services.forEach(service => {
-    servicesDiv.innerHTML += `
-      <div class="service-card">
-        <h3>${service.service_name}</h3>
-        <p>${service.description}</p>
-        <p>₹${service.price}</p>
-      </div>
-    `;
-  });
+  try {
+    const r = await fetch("/getServices");
+    const d = await r.json();
+    const el = document.getElementById("services");
+    if (el)
+      el.innerHTML = (d.services || [])
+        .map(
+          (s) =>
+            `<article><h3>${s.service_name}</h3><p>${s.description}</p><p>${s.duration} minutes · ₹${s.price}</p></article>`,
+        )
+        .join("");
+  } catch (e) {
+    console.error(e);
+  }
 }
-
-loadServices();
+async function signup() {
+  location.href = "/signup";
+}
+async function login() {
+  location.href = "/login";
+}
+document.addEventListener("DOMContentLoaded", loadServices);

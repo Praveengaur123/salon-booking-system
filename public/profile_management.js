@@ -1,25 +1,31 @@
-// profile management
-document.addEventListener('DOMContentLoaded',()=>{
-    event.preventDefault()
-    const id=localStorage.getItem('id')
-    const token=localStorage.getItem('token')
-    axios.get(`http://localhost:5050/profile_management/${id}`,{headers:{'Authorization':token}})
-    .then(response=>{
-        
-        const userDetails=response.data.userData
-        console.log("response in profile management",userDetails)
-        const userDataTable=document.getElementById('userDataTable')
-
-        userDataTable.innerHTML=   `
-        <tr><td>Name: ${userDetails.userName}</td></tr>
-        <tr><td>Email:${userDetails.userEmail}</td></tr>
-        <tr><td>Phone: ${userDetails.userPhone}</td></tr>
-        `
-    })
-    .catch(err=>{
-        console.log("error in profile management",err)
-    })
-    
-
-
-})
+document.addEventListener("DOMContentLoaded", async () => {
+  const token = localStorage.getItem("token");
+  if (!token) return (location.href = "/login");
+  const headers = { Authorization: `Bearer ${token}` };
+  try {
+    const r = await axios.get("/profile_management/0", { headers });
+    const u = r.data.userData;
+    const table = document.getElementById("userDataTable");
+    table.innerHTML = `<tr><td>Name</td><td><input id="profileName" value="${u.userName}"></td></tr><tr><td>Email</td><td>${u.userEmail}</td></tr><tr><td>Phone</td><td><input id="profilePhone" value="${u.userPhone}"></td></tr><tr><td>Role</td><td>${u.role}</td></tr>`;
+    const b = document.createElement("button");
+    b.textContent = "Save changes";
+    b.onclick = async () => {
+      try {
+        const x = await axios.put(
+          "/profile_management",
+          {
+            userName: document.getElementById("profileName").value,
+            userPhone: document.getElementById("profilePhone").value,
+          },
+          { headers },
+        );
+        alert(x.data.message);
+      } catch (e) {
+        alert(e.response?.data?.message || "Update failed.");
+      }
+    };
+    document.getElementById("profileDetails").appendChild(b);
+  } catch (e) {
+    alert(e.response?.data?.message || "Could not load profile.");
+  }
+});

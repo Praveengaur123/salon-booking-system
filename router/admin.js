@@ -1,16 +1,15 @@
-const express = require('express');
-const router = express.Router();
-
-const adminController = require('../controllers/adminController');
-const auth = require('../middleware/auth');
-const adminAuth = require('../middleware/adminAuth');
-
-router.get('/dashboard', auth, adminAuth, adminController.getDashboardStats);
-
-router.get('/users', auth, adminAuth, adminController.getAllUsers);
-
-router.delete('/users/:id', auth, adminAuth, adminController.deleteUser);
-
-router.get('/appointments', auth, adminAuth, adminController.getAllAppointments);
-
+const router = require("express").Router();
+const c = require("../controller/admin");
+const auth = require("../middleware/authrization");
+const admin = require("../middleware/adminAuth");
+router.use(auth.authenticate, admin.auth);
+router.get("/admin/dashboard", c.getDashboardStats);
+router.get("/admin/users", c.getAllUsers);
+router.delete("/admin/users/:id", c.deleteUser);
+router.get("/admin/appointments", c.getAllAppointments);
+router.patch("/admin/appointments/:id/status", c.updateAppointmentStatus);
+router.get("/admin/getService", c.getService);
+router.get("/admin/getStaff", c.getStaff);
+router.post("/admin/addStaff", c.addStaff);
+router.put("/admin/staff/:id/services", c.assignStaffServices);
 module.exports = router;

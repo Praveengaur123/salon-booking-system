@@ -1,18 +1,14 @@
-const express=require('express')
-
-const auth=require('../middleware/authrization')
-
-const userLoginController=require('../controller/userLogin')
-
-const logOutController=require('../controller/logOut')
-
-const router=express.Router()
-
-
-// loggin in
-router.post('/userLogin',userLoginController.userLogin)
-
-// logging out
-router.get('/logOut',auth.authenticate,logOutController.logout)
-
-module.exports=router
+const router = require("express").Router();
+const auth = require("../middleware/authrization");
+router.post("/userLogin", require("../controller/userLogin").userLogin);
+router.post(
+  "/logOut",
+  auth.authenticate,
+  require("../controller/logOut").logout,
+);
+router.get(
+  "/logOut",
+  auth.authenticate,
+  require("../controller/logOut").logout,
+);
+module.exports = router;

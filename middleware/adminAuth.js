@@ -1,7 +1,8 @@
-module.exports = (req, res, next) => {
-  if (req.user.role !== 'admin') {
+exports.auth = (req, res, next) => {
+  if (!req.user || req.user.role !== 'admin') {
     return res.status(403).json({
-      message: 'Access denied'
+      success: false,
+      message: 'Admin access required.'
     });
   }
 

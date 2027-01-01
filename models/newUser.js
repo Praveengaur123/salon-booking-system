@@ -1,45 +1,41 @@
-const {Sequelize,DataTypes, ENUM}=require('sequelize')
+const { DataTypes } = require('sequelize');
+const db = require('../util/database');
 
-const database=require('../util/database')
-
-const userTable=database.define('user',{
-    id:{
-        type:DataTypes.INTEGER,
-        autoIncrement:true,
-        primaryKey:true,
-        unique:true,
-        allowNull:false
-    },
-    userName:{
-        type:DataTypes.TEXT,
-        allowNull:false,
-
-    },
-    userEmail:{
-        type:DataTypes.STRING,
-        allowNull:false,
-        unique:true
-
-    },
-    userPhone:{ 
-        type:DataTypes.STRING(10),
-        allowNull:false,
-        unique:true
-
-    },
-    userPassword:{
-        type:DataTypes.STRING,
-        allowNull:false
-
-    },
-    role:{
-        type:ENUM('customer','Admin','Staff'),
-        dafaultValue:'customer'
-    },
-    status:{
-        type:DataTypes.BOOLEAN,
-        defaultValue:false
+module.exports = db.define('user', {
+  id: {
+    type: DataTypes.INTEGER,
+    autoIncrement: true,
+    primaryKey: true
+  },
+  userName: {
+    type: DataTypes.STRING(100),
+    allowNull: false
+  },
+  userEmail: {
+    type: DataTypes.STRING(150),
+    allowNull: false,
+    unique: true,
+    validate: {
+      isEmail: true
     }
-})
-
-module.exports=userTable
+  },
+  userPhone: {
+    type: DataTypes.STRING(15),
+    allowNull: false,
+    unique: true
+  },
+  userPassword: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  role: {
+    type: DataTypes.ENUM('customer', 'admin', 'staff'),
+    allowNull: false,
+    defaultValue: 'customer'
+  },
+  status: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: true
+  }
+});

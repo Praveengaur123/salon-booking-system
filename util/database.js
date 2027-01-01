@@ -1,14 +1,18 @@
-const Sequelize=require('sequelize');
+const { Sequelize } = require("sequelize");
 
-const dbUser=process.env.DB_USER;
-const dbName=process.env.DB_NAME;
-const dbPassword=process.env.DB_PASSWORD;
+if (!process.env.DB_NAME || !process.env.DB_USER) {
+  throw new Error("DB_NAME and DB_USER must be set in .env");
+}
 
-const sequelize=new Sequelize(dbName,dbUser,dbPassword,{
-    dialect:process.env.DIALECT,
-    host:process.env.RDS_ENDPOINT,
-    logging:false
-
-})
-console.log(`Connected to Database (${process.env.DB_NAME} )`)
-module.exports=sequelize
+module.exports = new Sequelize(
+  process.env.DB_NAME,
+  process.env.DB_USER,
+  process.env.DB_PASSWORD || "",
+  {
+    dialect: process.env.DIALECT || "mysql",
+    host: process.env.RDS_ENDPOINT || "localhost",
+    port: Number(process.env.DB_PORT || 3306),
+    logging: false,
+    pool: { max: 10, min: 0, acquire: 30000, idle: 10000 },
+  },
+);

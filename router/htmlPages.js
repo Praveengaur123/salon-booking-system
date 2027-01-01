@@ -1,20 +1,10 @@
-const express=require('express')
-
-router=express.Router()
-
-// controllers
-const htmlPages=require('../controller/htmlPages');
-
-// get login page
-router.get('/login',htmlPages.getLoginPage);
-
-// get userdashboard page
-router.get('/userDashboard',htmlPages.getUserDashboardPage);
-
-// serving new user html page
-router.get('/signup',htmlPages.getNewUserPage)
-
-// serving profile management page
-router.get('/profile_management',htmlPages.getProfileManagementPage);
-
-module.exports=router
+const router = require("express").Router();
+const pages = require("../controller/htmlPages");
+router.get("/", pages.getHomePage);
+router.get("/login", pages.getLoginPage);
+router.get("/signup", pages.getNewUserPage);
+router.get("/userDashboardPage", pages.getUserDashboardPage);
+router.get("/adminDashboard", pages.getAdminDashboard);
+router.get("/staffDashboard", pages.getStaffDashboard);
+router.get("/profile_management", pages.getProfileManagementPage);
+module.exports = router;

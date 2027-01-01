@@ -1,26 +1,37 @@
-const {Sequelize,DataTypes, ENUM}=require('sequelize')
+const { DataTypes } = require('sequelize');
+const db = require('../util/database');
 
-const database=require('../util/database')
-
-const serviceTable=database.define('services',{
-    id: { 
-        type:DataTypes.INTEGER,
-        primaryKey:true,
-        autoIncrement:true 
-        },
-
-    service_name :{
-        type:DataTypes.STRING
-    },
-    description :{
-        type:DataTypes.TEXT
-    },
-    duration :{
-        type:DataTypes.INTEGER
-    },
-    price :{
-        type:DataTypes.FLOAT
+module.exports = db.define('services', {
+  id: {
+    type: DataTypes.INTEGER,
+    autoIncrement: true,
+    primaryKey: true
+  },
+  service_name: {
+    type: DataTypes.STRING(150),
+    allowNull: false
+  },
+  description: {
+    type: DataTypes.TEXT,
+    allowNull: false
+  },
+  duration: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    validate: {
+      min: 1
     }
-
-})
-module.exports=serviceTable
+  },
+  price: {
+    type: DataTypes.DECIMAL(10, 2),
+    allowNull: false,
+    validate: {
+      min: 0
+    }
+  },
+  isActive: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: true
+  }
+});

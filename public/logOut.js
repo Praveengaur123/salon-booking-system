@@ -1,15 +1,21 @@
-const logOutBtn=document.getElementById('logOutBtn')
-
-logOutBtn.addEventListener('click',(event)=>{
-    const token=localStorage.getItem('token')
-    axios.get('http://localhost:5050/logOut',{headers:{'Authorization':token}})
-    .then(response=>{
-        localStorage.removeItem('token')
-        localStorage.removeItem('userEmail')
-        window.location.href=response.data.redirectUrl
-    })
-    .catch(error=>{
-        console.log("error in logging out",error)
-    })
-    
-})
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("logOutBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    try {
+      const token = localStorage.getItem("token");
+      if (token)
+        await axios.post(
+          "/logOut",
+          {},
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
+    } catch (e) {
+    } finally {
+      ["token", "userEmail", "role", "id"].forEach((k) =>
+        localStorage.removeItem(k),
+      );
+      location.href = "/login";
+    }
+  });
+});
